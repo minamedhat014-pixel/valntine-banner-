@@ -1,0 +1,180 @@
+<div class="valentine-horizontal-banner">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&family=Playfair+Display:wght@700&display=swap');
+
+        .valentine-horizontal-banner {
+            --v-red: #c41e3a;
+            --v-dark: #8b1538;
+            --v-light: #ff6b8a;
+            width: 100%;
+            max-width: 1200px;
+            margin: 20px auto;
+            background: #ffffff;
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(196, 30, 58, 0.1);
+            font-family: 'Montserrat', sans-serif;
+            border: 1px solid #eee;
+        }
+
+        /* Left Content Area */
+        .v-content {
+            flex: 1;
+            padding: 40px 50px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .v-badge {
+            background: var(--v-red);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            width: fit-content;
+        }
+
+        .v-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            color: var(--v-red);
+            margin: 0;
+        }
+
+        .v-subtitle {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 10px;
+        }
+
+        /* Stats & Timer Row */
+        .v-action-row {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            margin-top: 10px;
+        }
+
+        .v-discount {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .v-perc {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--v-dark);
+        }
+
+        .v-perc-text {
+            line-height: 1.2;
+            font-size: 0.9rem;
+            color: #777;
+        }
+
+        .v-perc-text b { color: var(--v-red); display: block; }
+
+        .v-timer {
+            display: flex;
+            gap: 10px;
+            background: #fff5f7;
+            padding: 8px 15px;
+            border-radius: 8px;
+        }
+
+        .t-unit { text-align: center; min-width: 40px; }
+        .t-val { display: block; font-weight: 800; color: var(--v-red); font-size: 1.2rem; }
+        .t-lbl { font-size: 9px; text-transform: uppercase; color: #999; }
+
+        .v-btn {
+            background: linear-gradient(135deg, var(--v-red), var(--v-dark));
+            color: white;
+            padding: 14px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            margin-left: auto;
+        }
+
+        .v-btn:hover { transform: scale(1.05); }
+
+        /* Right Image/SVG Area */
+        .v-visual {
+            width: 300px;
+            background: #fff0f3;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .v-heart {
+            width: 150px;
+            fill: var(--v-red);
+            filter: drop-shadow(0 10px 15px rgba(196, 30, 58, 0.2));
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 900px) {
+            .valentine-horizontal-banner { flex-direction: column; }
+            .v-visual { width: 100%; height: 150px; order: -1; }
+            .v-action-row { flex-wrap: wrap; gap: 20px; }
+            .v-btn { margin-left: 0; width: 100%; text-align: center; }
+        }
+    </style>
+
+    <div class="v-content">
+        <div class="v-badge">Limited Offer</div>
+        <h2 class="v-title">Happy Valentine's Day</h2>
+        <p class="v-subtitle">Luxury gifts for the ones you love.</p>
+        
+        <div class="v-action-row">
+            <div class="v-discount">
+                <span class="v-perc">45%</span>
+                <span class="v-perc-text"><b>OFF</b> Everything</span>
+            </div>
+
+            <div class="v-timer" id="v-timer-display">
+                <div class="t-unit"><span class="t-val" id="v-d">00</span><span class="t-lbl">Days</span></div>
+                <div class="t-unit"><span class="t-val" id="v-h">00</span><span class="t-lbl">Hrs</span></div>
+                <div class="t-unit"><span class="t-val" id="v-m">00</span><span class="t-lbl">Min</span></div>
+                <div class="t-unit"><span class="t-val" id="v-s">00</span><span class="t-lbl">Sec</span></div>
+            </div>
+
+            <a href="#" class="v-btn">Shop Collection</a>
+        </div>
+    </div>
+
+    <div class="v-visual">
+        <svg class="v-heart" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <path d="M100,170 C100,170 30,130 30,85 C30,55 50,35 70,35 C85,35 95,45 100,55 C105,45 115,35 130,35 C150,35 170,55 170,85 C170,130 100,170 100,170 Z" />
+        </svg>
+    </div>
+
+    <script>
+        (function() {
+            const end = new Date('February 14, 2026 23:59:59').getTime();
+            function update() {
+                const now = new Date().getTime();
+                const diff = end - now;
+                if (diff < 0) return;
+                
+                document.getElementById('v-d').innerText = Math.floor(diff / 86400000).toString().padStart(2, '0');
+                document.getElementById('v-h').innerText = Math.floor((diff % 86400000) / 3600000).toString().padStart(2, '0');
+                document.getElementById('v-m').innerText = Math.floor((diff % 3600000) / 60000).toString().padStart(2, '0');
+                document.getElementById('v-s').innerText = Math.floor((diff % 60000) / 1000).toString().padStart(2, '0');
+            }
+            setInterval(update, 1000);
+            update();
+        })();
+    </script>
+</div>
